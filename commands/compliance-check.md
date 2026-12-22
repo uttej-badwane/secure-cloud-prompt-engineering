@@ -21,7 +21,7 @@ Run a targeted compliance check against a specified framework.
 ## Steps
 
 1. Parse the framework argument (e.g., `/compliance-check pci terraform/`)
-2. Load the compliance control mappings from `skills/iac-security-review/references/compliance-mapping.md`
+2. Load the compliance control mappings from `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/compliance-mapping.md`
 3. Scan the target files against controls relevant to that framework
 4. Report each finding with:
    - The specific control ID violated (e.g., `PCI-DSS 3.4`, `NIST AC-3`)

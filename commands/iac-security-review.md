@@ -4,7 +4,7 @@ description: Run a full IaC security review of the current directory or specifie
 ---
 
 Perform a comprehensive IaC security review by following the skill at
-`skills/iac-security-review/SKILL.md`.
+`${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/SKILL.md`.
 
 ## Steps
 
@@ -12,10 +12,10 @@ Perform a comprehensive IaC security review by following the skill at
    `*.tf`, `*.tfvars`, `*.yaml`, `*.yml`, `Dockerfile*`, `docker-compose*.yml`, `kustomization.yaml`
 
 2. **Run security checks** — evaluate each file against the checklists in
-   `skills/iac-security-review/references/security-checks.md`
+   `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/security-checks.md`
 
 3. **Map to compliance** — map findings to CIS + NIST 800-53 by default (or frameworks specified by the user)
-   using `skills/iac-security-review/references/compliance-mapping.md`
+   using `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/compliance-mapping.md`
 
 4. **Generate report** — produce a structured report with severity-ordered findings, compliance matrix,
    positive findings, and prioritized remediation steps

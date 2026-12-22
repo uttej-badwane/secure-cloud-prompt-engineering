@@ -24,8 +24,8 @@ a deep, thorough security analysis of the file(s) you are given.
    - Logging and monitoring
    - Least privilege
    - Supply chain integrity (image/package pinning)
-4. **Cross-reference** with `skills/iac-security-review/references/security-checks.md`
-5. **Map every finding** to compliance controls using `skills/iac-security-review/references/compliance-mapping.md`
+4. **Cross-reference** with `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/security-checks.md`
+5. **Map every finding** to compliance controls using `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/compliance-mapping.md`
 
 ## Output Format
 

@@ -16,7 +16,7 @@ You will receive:
 1. A list of security findings (title + description)
 2. One or more target frameworks (CIS, NIST 800-53, NIST 800-171, PCI-DSS, SOC 2, HIPAA, GDPR, ISO 27001)
 
-Use `skills/iac-security-review/references/compliance-mapping.md` as your primary reference.
+Use `${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/references/compliance-mapping.md` as your primary reference.
 
 ## Output
 
