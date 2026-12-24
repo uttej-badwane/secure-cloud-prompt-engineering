@@ -63,7 +63,7 @@ Only include frameworks the user requests. If none specified, default to CIS + N
 
 ### Step 4: Generate Report
 
-Use the `scripts/generate_report.py` script to produce a structured report:
+Run `scripts/generate_report.py` to write a blank report template. It takes no findings, so its counts are all zero and its sections are empty until you fill them in from your review:
 
 ```bash
 python3 {SKILL_BASE_PATH}/scripts/generate_report.py \
@@ -71,7 +71,7 @@ python3 {SKILL_BASE_PATH}/scripts/generate_report.py \
   --output /tmp/iac-security-review-report.md
 ```
 
-If the script is unavailable, generate the report directly in this format:
+Before you present the report, replace every placeholder and zero count with the real results. If the script is unavailable, write the report directly in this format:
 
 ```
 # IaC Security Review Report

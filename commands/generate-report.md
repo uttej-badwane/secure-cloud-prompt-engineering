@@ -14,16 +14,18 @@ Generate a formatted security report from an existing review or by running a fre
    - `markdown` (default) — human-readable report with tables and code blocks
    - `json` — machine-readable format for ticketing system integration
 
-3. Run the report generator:
+3. Run the report generator to write a blank template. It takes no findings, so every count is zero
+   and every section is empty until you fill it in:
 
 ```bash
-python3 skills/iac-security-review/scripts/generate_report.py \
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/iac-security-review/scripts/generate_report.py" \
   --format <format> \
   --scope <scope> \
   --output <output-file>
 ```
 
-4. If the script is unavailable, generate the report directly using this structure:
+4. Fill in the template from the review: replace every placeholder and every zero count with the real
+   results. If the script is unavailable, write the report directly using this structure:
 
 ```
 # IaC Security Review Report
@@ -54,7 +56,8 @@ Reviewer: Claude IaC Security Review Skill
 [prioritized action items]
 ```
 
-5. Save the report and tell the user the output file path.
+5. Check that no placeholders are left and that the counts match the findings listed. Then save the
+   report and tell the user the output file path.
 
 ## Usage
 

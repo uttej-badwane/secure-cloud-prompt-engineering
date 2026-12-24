@@ -69,6 +69,16 @@ copy() {
   fi
 }
 
+# Claude Code fills in ${CLAUDE_PLUGIN_ROOT} only for plugin installs, so point
+# hand-installed commands and agents at the copied skill instead.
+copy_prompt() {
+  local src="$1" dst="$2"
+  copy "$src" "$dst"
+  if ! $DRY_RUN; then
+    sed "s|\${CLAUDE_PLUGIN_ROOT}|${CLAUDE_DIR}|g" "$src" > "$dst"
+  fi
+}
+
 echo ""
 echo "=== Secure Cloud Prompt Engineering — Installer ==="
 echo ""
@@ -105,7 +115,7 @@ if $INSTALL_COMMANDS; then
   COMMANDS_DST="${CLAUDE_DIR}/commands"
   for file in "${COMMANDS_SRC}"/*.md; do
     [ -f "$file" ] || continue
-    copy "$file" "${COMMANDS_DST}/$(basename "$file")"
+    copy_prompt "$file" "${COMMANDS_DST}/$(basename "$file")"
   done
   echo ""
 fi
@@ -117,7 +127,7 @@ if $INSTALL_AGENTS; then
   AGENTS_DST="${CLAUDE_DIR}/agents"
   for file in "${AGENTS_SRC}"/*.md; do
     [ -f "$file" ] || continue
-    copy "$file" "${AGENTS_DST}/$(basename "$file")"
+    copy_prompt "$file" "${AGENTS_DST}/$(basename "$file")"
   done
   echo ""
 fi
